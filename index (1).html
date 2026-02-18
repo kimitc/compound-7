@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马年春节 · The 7-Day Compound</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #B5202A;
+  --gold: #C9922A;
+  --gold-light: #E8C56A;
+  --gold-dim: rgba(201,146,42,0.12);
+  --cream: #FBF5EB;
+  --cream-dark: #EDE0C8;
+  --ink: #1C0F0A;
+  --ink-mid: #5C3D2E;
+  --ink-soft: #9C7B6C;
+  --white: #FFFFFF;
+  --success: #2D7A4F;
+  --shadow-sm: 0 1px 3px rgba(28,15,10,0.06), 0 4px 12px rgba(28,15,10,0.04);
+  --shadow-md: 0 4px 16px rgba(28,15,10,0.1), 0 1px 4px rgba(28,15,10,0.06);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgba(181,32,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 85% 100%, rgba(201,146,42,0.07) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Header ── */
+header {
+  position: relative; z-index: 1;
+  padding: 2.8rem 2rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(181,32,42,0.1);
+}
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.8rem; margin-bottom: 1rem;
+}
+.orn-line { flex:1; max-width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.orn-line:last-child { background:linear-gradient(90deg,var(--gold),transparent); }
+.orn-dot { width:5px; height:5px; background:var(--gold); border-radius:50%; }
+
+.header-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+header h1 .cn {
+  display: block;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: var(--ink-mid);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.2rem;
+}
+header h1 .en-main {
+  display: block;
+  font-size: clamp(2rem, 7vw, 3rem);
+  color: var(--red);
+}
+header h1 .en-main em { font-style: italic; color: var(--red); }
+header h1 .en-sub {
+  display: block;
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+  color: var(--gold);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+/* motto */
+.motto {
+  margin: 1rem auto 0;
+  max-width: 420px;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  border-left: 2px solid var(--gold);
+  padding-left: 0.9rem;
+  text-align: left;
+}
+.motto cite {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-style: normal;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-top: 0.3rem;
+}
+
+/* progress */
+.overall-prog { margin: 1.4rem auto 0; max-width: 260px; }
+.prog-labels {
+  display: flex; justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; color: var(--ink-soft);
+  margin-bottom: 0.35rem; letter-spacing: 0.05em;
+}
+.prog-track { height: 2px; background: var(--cream-dark); border-radius:99px; overflow:hidden; }
+.prog-fill {
+  height:100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius:99px;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Days nav ── */
+.days-nav {
+  position:relative; z-index:1;
+  display:flex; gap:0.5rem;
+  padding:1.4rem 1.2rem 0;
+  overflow-x:auto; scrollbar-width:none;
+  justify-content:center; flex-wrap:wrap;
+}
+.days-nav::-webkit-scrollbar { display:none; }
+.day-btn {
+  flex-shrink:0;
+  background:var(--white);
+  border:1.5px solid transparent;
+  border-radius:var(--radius-sm);
+  padding:0.65rem 0.85rem;
+  cursor:pointer; text-align:center;
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:var(--shadow-sm);
+  min-width:60px; outline:none; position:relative;
+}
+.day-btn:hover:not(.active) { border-color:rgba(181,32,42,0.2); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.day-btn .d-lunar { display:block; font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--ink-mid); line-height:1; }
+.day-btn .d-date  { display:block; font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--ink-soft); margin-top:0.2rem; }
+.day-btn .d-prog  { display:block; font-family:'DM Mono',monospace; font-size:0.55rem; color:var(--ink-soft); margin-top:0.15rem; }
+.day-btn.active { background:var(--red); border-color:var(--red); transform:translateY(-3px); box-shadow:0 8px 24px rgba(181,32,42,0.28); }
+.day-btn.active .d-lunar { color:rgba(255,255,255,0.95); }
+.day-btn.active .d-date,
+.day-btn.active .d-prog  { color:rgba(255,255,255,0.6); }
+.day-btn.complete .d-lunar { color:var(--success); }
+.today-dot { display:inline-block; width:4px; height:4px; background:var(--gold); border-radius:50%; margin-left:3px; vertical-align:middle; margin-top:-3px; }
+
+/* ── Main ── */
+main { position:relative; z-index:1; max-width:580px; margin:0 auto; padding:1.5rem 1.2rem 3rem; }
+
+.day-header {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:1rem; padding-bottom:1rem;
+  border-bottom:1px solid rgba(181,32,42,0.08);
+}
+.dh-left h2 { font-family:'DM Serif Display',serif; font-size:1.8rem; font-weight:400; color:var(--ink); line-height:1; }
+.dh-left .dh-meta { margin-top:0.25rem; font-size:0.7rem; color:var(--ink-soft); font-weight:300; }
+
+/* Naval quote of the day */
+.naval-quote {
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.2rem;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  position: relative;
+}
+.naval-quote::before {
+  content: '"';
+  position: absolute;
+  top: -0.4rem; left: 0.7rem;
+  font-size: 2.5rem;
+  color: var(--gold);
+  opacity: 0.4;
+  font-family: 'DM Serif Display', serif;
+  line-height: 1;
+}
+.naval-quote cite {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-style: normal;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-top: 0.4rem;
+}
+
+/* ring */
+.ring-wrap { position:relative; width:52px; height:52px; flex-shrink:0; }
+.ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+.ring-track { fill:none; stroke:var(--cream-dark); stroke-width:3; }
+.ring-fill { fill:none; stroke:var(--red); stroke-width:3; stroke-linecap:round; stroke-dasharray:138.23; stroke-dashoffset:138.23; transition:stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1); }
+.ring-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring-text .rn { font-family:'DM Mono',monospace; font-size:0.95rem; font-weight:500; color:var(--red); line-height:1; }
+.ring-text .rd { font-family:'DM Mono',monospace; font-size:0.52rem; color:var(--ink-soft); }
+
+/* ── Cards ── */
+.habits { display:flex; flex-direction:column; gap:0.8rem; }
+.habit-card {
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:1.15rem 1.3rem;
+  border:1.5px solid transparent;
+  box-shadow:var(--shadow-sm);
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  cursor:pointer; position:relative; overflow:hidden;
+  animation:cardIn 0.35s cubic-bezier(0.4,0,0.2,1) both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.habit-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1.5px;
+  background:linear-gradient(90deg,var(--hc),transparent 70%);
+  opacity:0; transition:opacity 0.3s;
+}
+.habit-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.habit-card.done { border-color:rgba(45,122,79,0.18); background:linear-gradient(140deg,var(--white) 60%,rgba(45,122,79,0.035) 100%); }
+.habit-card.done::before { opacity:1; }
+
+.habit-top { display:flex; align-items:center; gap:0.9rem; }
+.h-icon { width:42px; height:42px; border-radius:13px; background:var(--hd); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.habit-card:hover .h-icon, .habit-card.done .h-icon { transform:scale(1.08) rotate(-3deg); }
+.h-body { flex:1; min-width:0; }
+.h-name { font-size:0.93rem; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.h-target { font-size:0.7rem; color:var(--ink-soft); margin-top:0.12rem; font-weight:300; }
+.h-tags { display:flex; flex-wrap:wrap; gap:0.25rem; margin-top:0.45rem; }
+.h-tag { font-family:'DM Mono',monospace; font-size:0.56rem; padding:0.1rem 0.45rem; border-radius:99px; background:var(--hd); color:var(--hc); letter-spacing:0.02em; }
+.streak-pill { font-family:'DM Mono',monospace; font-size:0.56rem; padding:0.1rem 0.45rem; border-radius:99px; background:rgba(201,146,42,0.12); color:var(--gold); }
+.h-toggle { width:30px; height:30px; border-radius:50%; border:1.5px solid var(--cream-dark); background:var(--cream); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1); color:transparent; font-size:0.8rem; }
+.habit-card.done .h-toggle { background:var(--success); border-color:var(--success); color:white; box-shadow:0 3px 10px rgba(45,122,79,0.3); transform:scale(1.08); }
+
+.note-area { margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid var(--cream-dark); }
+.note-area textarea { width:100%; background:var(--cream); border:1px solid var(--cream-dark); border-radius:var(--radius-sm); padding:0.65rem 0.85rem; font-family:'Noto Serif SC',serif; font-size:0.76rem; font-weight:300; color:var(--ink); resize:none; outline:none; min-height:60px; transition:all 0.2s; line-height:1.65; }
+.note-area textarea::placeholder { color:var(--ink-soft); opacity:0.55; }
+.note-area textarea:focus { background:var(--white); border-color:var(--hc); box-shadow:0 0 0 3px var(--hd); }
+
+/* ── Confetti ── */
+.cp { position:fixed; pointer-events:none; z-index:9999; animation:cpFall 1.4s ease-in forwards; }
+@keyframes cpFall { 0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)} 100%{opacity:0;transform:translateY(85vh) rotate(450deg) scale(0.4)} }
+
+/* ── Day Complete Overlay ── */
+.day-complete-overlay {
+  position:fixed; inset:0; z-index:1000;
+  background:rgba(28,15,10,0.75);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  animation:fadeIn 0.4s ease; cursor:pointer;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.day-complete-card {
+  background:var(--cream); border-radius:28px;
+  padding:2.5rem 2rem; text-align:center;
+  max-width:340px; width:90%;
+  box-shadow:0 24px 80px rgba(28,15,10,0.3);
+  animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative; overflow:hidden;
+}
+@keyframes popIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
+.day-complete-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--red),var(--gold)); }
+.dcc-emoji { font-size:3.5rem; display:block; margin-bottom:0.8rem; animation:bounce 0.8s cubic-bezier(0.34,1.56,0.64,1) 0.3s both; }
+@keyframes bounce { from{transform:scale(0) rotate(-20deg)} to{transform:scale(1) rotate(0deg)} }
+.dcc-title { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--red); line-height:1.1; margin-bottom:0.4rem; }
+.dcc-title em { font-style:italic; color:var(--gold); }
+.dcc-day { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--ink-soft); letter-spacing:0.1em; margin-bottom:1rem; }
+.dcc-quote { font-family:'DM Serif Display',serif; font-style:italic; font-size:0.8rem; color:var(--ink-mid); line-height:1.65; border-left:2px solid var(--gold); padding-left:0.8rem; text-align:left; margin-bottom:1.2rem; }
+.dcc-quote cite { display:block; font-family:'DM Mono',monospace; font-style:normal; font-size:0.55rem; color:var(--gold); margin-top:0.3rem; letter-spacing:0.1em; }
+.dcc-close { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--ink-soft); letter-spacing:0.1em; opacity:0.6; }
+
+/* ── Summary Page ── */
+.summary-page { position:fixed; inset:0; z-index:900; background:var(--cream); overflow-y:auto; animation:slideUp 0.5s cubic-bezier(0.4,0,0.2,1); }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.summary-inner { max-width:580px; margin:0 auto; padding:3rem 1.5rem 5rem; }
+.summary-header { text-align:center; margin-bottom:2.5rem; }
+.summary-eyebrow { font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:0.6rem; }
+.summary-header h2 { font-family:'DM Serif Display',serif; font-size:2.2rem; font-weight:400; color:var(--red); line-height:1.1; }
+.summary-header h2 em { font-style:italic; color:var(--gold); }
+.summary-header p { font-size:0.8rem; color:var(--ink-soft); margin-top:0.5rem; font-weight:300; }
+.summary-score { background:var(--red); border-radius:20px; padding:1.8rem; text-align:center; margin-bottom:1.5rem; color:white; }
+.summary-score .big-num { font-family:'DM Serif Display',serif; font-size:4rem; line-height:1; color:var(--gold-light); }
+.summary-score .big-label { font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; opacity:0.8; margin-top:0.3rem; }
+.summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:1.5rem; }
+.summary-stat { background:var(--white); border-radius:var(--radius-sm); padding:1rem 1.1rem; box-shadow:var(--shadow-sm); }
+.summary-stat .ss-val { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--red); line-height:1; }
+.summary-stat .ss-label { font-size:0.7rem; color:var(--ink-soft); margin-top:0.2rem; font-weight:300; }
+.summary-habits { display:flex; flex-direction:column; gap:0.6rem; margin-bottom:1.5rem; }
+.summary-habit-row { background:var(--white); border-radius:var(--radius-sm); padding:0.8rem 1rem; box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:0.8rem; }
+.sh-icon { font-size:1.2rem; flex-shrink:0; }
+.sh-info { flex:1; }
+.sh-name { font-size:0.85rem; font-weight:600; color:var(--ink); }
+.sh-bar-wrap { height:4px; background:var(--cream-dark); border-radius:99px; margin-top:0.4rem; overflow:hidden; }
+.sh-bar { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--red),var(--gold)); transition:width 1s cubic-bezier(0.4,0,0.2,1); }
+.sh-pct { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--ink-soft); flex-shrink:0; }
+.summary-naval { background:var(--gold-dim); border:1px solid rgba(201,146,42,0.2); border-radius:var(--radius); padding:1.5rem; text-align:center; margin-bottom:1.5rem; }
+.summary-naval p { font-family:'DM Serif Display',serif; font-style:italic; font-size:0.95rem; color:var(--ink-mid); line-height:1.7; }
+.summary-naval cite { display:block; font-family:'DM Mono',monospace; font-style:normal; font-size:0.55rem; color:var(--gold); letter-spacing:0.12em; margin-top:0.5rem; }
+.summary-close-btn { display:block; width:100%; background:var(--red); color:white; border:none; border-radius:var(--radius-sm); padding:1rem; cursor:pointer; font-family:'DM Serif Display',serif; font-size:1rem; letter-spacing:0.05em; transition:all 0.2s; box-shadow:0 4px 16px rgba(181,32,42,0.3); }
+.summary-close-btn:hover { background:#8B1A1F; transform:translateY(-1px); }
+.summary-trigger { display:block; width:100%; background:transparent; border:1.5px solid rgba(201,146,42,0.4); border-radius:var(--radius-sm); padding:0.8rem; cursor:pointer; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--gold); margin-top:1.5rem; transition:all 0.2s; }
+.summary-trigger:hover { background:var(--gold-dim); }
+
+/* ── Footer ── */
+footer {
+  position:relative; z-index:1;
+  text-align:center; padding:2rem 1rem 2.5rem;
+  border-top: 1px solid rgba(181,32,42,0.08);
+  margin-top: 1rem;
+}
+.footer-quote {
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:0.82rem;
+  color:var(--ink-soft);
+  line-height:1.7;
+  max-width:340px;
+  margin:0 auto 0.5rem;
+}
+.footer-meta {
+  font-family:'DM Mono',monospace;
+  font-size:0.55rem;
+  letter-spacing:0.14em;
+  color:var(--ink-soft);
+  opacity:0.4;
+  text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ornament">
+    <div class="orn-line"></div>
+    <div class="orn-dot"></div>
+    <div class="orn-dot" style="width:3px;height:3px;opacity:0.4"></div>
+    <div class="orn-dot"></div>
+    <div class="orn-line"></div>
+  </div>
+  <div class="header-eyebrow">马年春节 · 2026 · 正月初一</div>
+  <h1>
+    <span class="cn">马年春节</span>
+    <span class="en-main">The 7-Day <em>Compound</em></span>
+    <span class="en-sub">Rebuild Yourself</span>
+  </h1>
+  <div class="motto">
+    All the returns in life come from compound interest.
+    <cite>— Naval Ravikant</cite>
+  </div>
+  <div class="overall-prog">
+    <div class="prog-labels">
+      <span>整体复利进度</span>
+      <span id="pctLabel">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="progFill" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<div class="days-nav" id="daysNav"></div>
+
+<main>
+  <div class="day-header">
+    <div class="dh-left">
+      <h2 id="dhTitle">—</h2>
+      <div class="dh-meta" id="dhMeta">—</div>
+    </div>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 52 52">
+        <circle class="ring-track" cx="26" cy="26" r="22"/>
+        <circle class="ring-fill" id="ringEl" cx="26" cy="26" r="22"/>
+      </svg>
+      <div class="ring-text">
+        <span class="rn" id="ringN">0</span>
+        <span class="rd">/6</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="naval-quote" id="navalQuote"></div>
+
+  <div class="habits" id="habitsEl"></div>
+  <button class="summary-trigger" onclick="showSummary()">📊 查看七日总结报告</button>
+</main>
+
+<footer>
+  <div class="footer-quote">
+    "A calm mind, a fit body, a house full of love —<br>these things cannot be bought."
+  </div>
+  <div class="footer-meta">Naval Ravikant · 马年春节 The 7-Day Compound · 2026</div>
+</footer>
+
+<!-- Day Complete Overlay -->
+<div class="day-complete-overlay" id="completeOverlay" style="display:none" onclick="closeOverlay()">
+  <div class="day-complete-card" onclick="event.stopPropagation()">
+    <span class="dcc-emoji">🎊</span>
+    <div class="dcc-title">今日 <em>完成！</em></div>
+    <div class="dcc-day" id="dccDay">—</div>
+    <div class="dcc-quote" id="dccQuote"></div>
+    <div class="dcc-close">TAP ANYWHERE TO CONTINUE</div>
+  </div>
+</div>
+
+<!-- Summary Page -->
+<div class="summary-page" id="summaryPage" style="display:none">
+  <div class="summary-inner">
+    <div class="summary-header">
+      <div class="summary-eyebrow">7天打卡完成 · The Compound Effect</div>
+      <h2>你的 <em>七日复利</em></h2>
+      <p>马年春节 · 2月17日 – 2月23日</p>
+    </div>
+    <div class="summary-score">
+      <div class="big-num" id="sumPct">—</div>
+      <div class="big-label">OVERALL COMPLETION RATE</div>
+    </div>
+    <div class="summary-grid" id="sumGrid"></div>
+    <div class="summary-habits" id="sumHabits"></div>
+    <div class="summary-naval">
+      <p>All the returns in life, whether in wealth, relationships, or knowledge, come from compound interest.</p>
+      <cite>— Naval Ravikant</cite>
+    </div>
+    <button class="summary-close-btn" onclick="closeSummary()">继续打卡 · Keep Compounding</button>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  { date:'2.17', lunar:'初一', full:'2月17日', cn:'大年初一' },
+  { date:'2.18', lunar:'初二', full:'2月18日', cn:'大年初二' },
+  { date:'2.19', lunar:'初三', full:'2月19日', cn:'大年初三' },
+  { date:'2.20', lunar:'初四', full:'2月20日', cn:'大年初四' },
+  { date:'2.21', lunar:'初五', full:'2月21日', cn:'大年初五' },
+  { date:'2.22', lunar:'初六', full:'2月22日', cn:'大年初六' },
+  { date:'2.23', lunar:'初七', full:'2月23日', cn:'大年初七' },
+];
+
+// One Naval quote per day
+const NAVAL_QUOTES = [
+  { q: "All the returns in life, whether in wealth, relationships, or knowledge, come from compound interest.", day: "Day 1 · 大年初一，复利从今天开始" },
+  { q: "The greatest superpower is the ability to change yourself.", day: "Day 2 · 改变自己是最强的超能力" },
+  { q: "Desire is a contract you make with yourself to be unhappy until you get what you want. Pick your desires carefully.", day: "Day 3 · 谨慎选择你真正想要的" },
+  { q: "A fit body, a calm mind, a house full of love. These things cannot be bought — they must be earned.", day: "Day 4 · 值得的事都需要争取" },
+  { q: "Reading is the foundation. You should always have a book you are in the middle of.", day: "Day 5 · 阅读是一切的基础" },
+  { q: "The most important skill for getting rich is becoming a perpetual learner.", day: "Day 6 · 终身学习者的复利" },
+  { q: "You only live once, but if you do it right, once is enough. Value every moment.", day: "Day 7 · 最后一天，活在当下" },
+];
+
+const HABITS = [
+  { id:'exercise', icon:'🏃', name:'运动', target:'每天至少 1 小时',
+    tags:['网球','跑步','游泳','瑜伽','骑行'],
+    c:'#C0392B', d:'rgba(192,57,43,0.08)',
+    ph:'今天做了什么运动？持续多久？' },
+  { id:'learn', icon:'📖', name:'学习', target:'每天至少 2 小时',
+    tags:['AI','Vibe Coding','英语','Communication','GTM'],
+    c:'#1A6FA8', d:'rgba(26,111,168,0.08)',
+    ph:'今天学了什么？有哪些收获？' },
+  { id:'read', icon:'🎬', name:'阅读 & 观影', target:'每天至少 1 小时',
+    tags:['书籍','电影','纪录片'],
+    c:'#7B3FA0', d:'rgba(123,63,160,0.08)',
+    ph:'今天看了什么？印象最深的是？' },
+  { id:'write', icon:'✍️', name:'写作', target:'年度总结 + 月度写作计划',
+    tags:['年度总结','月度计划','写作 pattern'],
+    c:'#B87A1A', d:'rgba(184,122,26,0.08)',
+    ph:'今天写了什么？完成进度如何？' },
+  { id:'sleep', icon:'🌙', name:'健康作息', target:'12 点前入睡',
+    tags:['早睡','规律','充足睡眠'],
+    c:'#1A8A6A', d:'rgba(26,138,106,0.08)',
+    ph:'几点睡的？睡眠质量如何？' },
+  { id:'relation', icon:'❤️', name:'良好的关系', target:'每天至少 2 小时',
+    tags:['家人','朋友','聊天','吃饭'],
+    c:'#B5202A', d:'rgba(181,32,42,0.08)',
+    ph:'今天和谁在一起？做了什么？' },
+];
+
+function load() { try { return JSON.parse(localStorage.getItem('cny2026v3')||'{}'); } catch{return{};} }
+function save(s) { localStorage.setItem('cny2026v3', JSON.stringify(s)); }
+let S = load();
+
+const now = new Date(), start = new Date(2026,1,17);
+const diff = Math.floor((now - start) / 86400000);
+let cur = Math.max(0, Math.min(6, diff < 0 ? 0 : diff));
+
+function ds(i) { return S[`d${i}`]||{}; }
+function setDone(i,id,v){if(!S[`d${i}`])S[`d${i}`]={};S[`d${i}`][`${id}_d`]=v;save(S);}
+function setNote(i,id,v){if(!S[`d${i}`])S[`d${i}`]={};S[`d${i}`][`${id}_n`]=v;save(S);}
+function dayCount(i){ return HABITS.filter(h=>ds(i)[`${h.id}_d`]).length; }
+function getStreak(id){ let s=0; for(let i=cur;i>=0;i--){if(ds(i)[`${id}_d`])s++;else break;} return s; }
+function totalPct(){ let t=0; for(let i=0;i<7;i++) t+=dayCount(i); return Math.round(t/(7*HABITS.length)*100); }
+
+function boom(x,y){
+  const items=['🧧','✦','✧','·','◆','🌸'];
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='cp';
+      el.textContent=items[i%items.length];
+      el.style.cssText=`left:${x+(Math.random()-.5)*120}px;top:${y}px;font-size:${.7+Math.random()*.9}rem;animation-duration:${1.1+Math.random()*.5}s;animation-delay:${i*.05}s`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),2000);
+    },0);
+  }
+}
+
+function renderNav(){
+  const nav=document.getElementById('daysNav');
+  nav.innerHTML='';
+  DAYS.forEach((d,i)=>{
+    const done=dayCount(i);
+    const isToday=i===diff;
+    const btn=document.createElement('button');
+    btn.className='day-btn'+(i===cur?' active':'')+(done===HABITS.length?' complete':'');
+    btn.innerHTML=`
+      <span class="d-lunar">${d.lunar}${isToday&&i!==cur?'<span class="today-dot"></span>':''}</span>
+      <span class="d-date">${d.date}</span>
+      <span class="d-prog">${done}/${HABITS.length}</span>`;
+    btn.onclick=()=>{cur=i;renderNav();renderDay();};
+    nav.appendChild(btn);
+  });
+}
+
+function renderDay(){
+  const d=DAYS[cur];
+  const done=dayCount(cur);
+  const isToday=cur===diff;
+  const pct=totalPct();
+
+  document.getElementById('dhTitle').innerHTML=d.cn+(isToday?'<span class="today-dot"></span>':'');
+  document.getElementById('dhMeta').textContent=`第 ${cur+1} 天 · ${d.full}`;
+
+  const circ=138.23, offset=circ-(done/HABITS.length)*circ;
+  document.getElementById('ringEl').style.strokeDashoffset=offset;
+  document.getElementById('ringN').textContent=done;
+
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('pctLabel').textContent=pct+'%';
+
+  // Naval quote
+  const nq=NAVAL_QUOTES[cur];
+  document.getElementById('navalQuote').innerHTML=`${nq.q}<cite>${nq.day}</cite>`;
+
+  const container=document.getElementById('habitsEl');
+  container.innerHTML='';
+
+  HABITS.forEach((h,idx)=>{
+    const d2=ds(cur);
+    const isDone=!!d2[`${h.id}_d`];
+    const note=d2[`${h.id}_n`]||'';
+    const str=getStreak(h.id);
+
+    const card=document.createElement('div');
+    card.className='habit-card'+(isDone?' done':'');
+    card.style.cssText=`--hc:${h.c};--hd:${h.d};animation-delay:${idx*.055}s`;
+
+    card.innerHTML=`
+      <div class="habit-top">
+        <div class="h-icon">${h.icon}</div>
+        <div class="h-body">
+          <div class="h-name">${h.name}</div>
+          <div class="h-target">${h.target}</div>
+          <div class="h-tags">
+            ${h.tags.map(t=>`<span class="h-tag">${t}</span>`).join('')}
+            ${str>1?`<span class="streak-pill">🔥 ${str} 天连续</span>`:''}
+          </div>
+        </div>
+        <div class="h-toggle">${isDone?'✓':''}</div>
+      </div>
+      <div class="note-area">
+        <textarea placeholder="${h.ph}">${note}</textarea>
+      </div>`;
+
+    card.querySelector('.habit-top').addEventListener('click',e=>{
+      const nv=!isDone;
+      setDone(cur,h.id,nv);
+      if(nv){const r=card.getBoundingClientRect();boom(r.left+r.width/2,r.top+20);}
+      renderNav();renderDay();
+      if(nv) checkDayComplete(cur);
+    });
+    const ta=card.querySelector('textarea');
+    ta.addEventListener('click',e=>e.stopPropagation());
+    ta.addEventListener('input',()=>setNote(cur,h.id,ta.value));
+    container.appendChild(card);
+  });
+}
+
+// ── Day complete check ──
+let shownComplete = {};
+
+function checkDayComplete(dayIdx) {
+  const done = dayCount(dayIdx);
+  if (done === HABITS.length && !shownComplete[dayIdx]) {
+    shownComplete[dayIdx] = true;
+    setTimeout(() => showDayComplete(dayIdx), 400);
+  }
+}
+
+function showDayComplete(dayIdx) {
+  const d = DAYS[dayIdx];
+  const nq = NAVAL_QUOTES[dayIdx];
+  document.getElementById('dccDay').textContent = `第 ${dayIdx+1} 天 · ${d.cn} · ${d.full}`;
+  document.getElementById('dccQuote').innerHTML = `${nq.q}<cite>${nq.day}</cite>`;
+  document.getElementById('completeOverlay').style.display = 'flex';
+  bigBoom();
+}
+
+function closeOverlay() {
+  document.getElementById('completeOverlay').style.display = 'none';
+}
+
+function bigBoom() {
+  const items = ['🧧','🎊','✦','🌸','🎉','◆','✧','🏮'];
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'cp';
+      el.textContent = items[i % items.length];
+      el.style.cssText = `left:${Math.random()*100}vw;top:-20px;font-size:${0.8+Math.random()*1.2}rem;animation-duration:${1.2+Math.random()*1}s;animation-delay:${i*0.06}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }, 0);
+  }
+}
+
+// ── Summary page ──
+function showSummary() {
+  const totalDone = (() => { let t=0; for(let i=0;i<7;i++) t+=dayCount(i); return t; })();
+  const pct = Math.round(totalDone / (7*HABITS.length) * 100);
+
+  document.getElementById('sumPct').textContent = pct + '%';
+
+  // Best day
+  let bestDay=0, bestCount=0;
+  for (let i=0;i<7;i++) { const c=dayCount(i); if(c>bestCount){bestCount=c;bestDay=i;} }
+
+  // Perfect days
+  const perfectDays = Array.from({length:7},(_,i)=>i).filter(i=>dayCount(i)===HABITS.length).length;
+
+  // Best streak across all habits
+  let maxStreak = 0;
+  HABITS.forEach(h => {
+    let s=0, best=0;
+    for(let i=0;i<7;i++){if(ds(i)[`${h.id}_d`]){s++;best=Math.max(best,s);}else s=0;}
+    maxStreak = Math.max(maxStreak, best);
+  });
+
+  const grid = document.getElementById('sumGrid');
+  grid.innerHTML = `
+    <div class="summary-stat"><div class="ss-val">${perfectDays}</div><div class="ss-label">完美天数<br>Perfect Days</div></div>
+    <div class="summary-stat"><div class="ss-val">${maxStreak}</div><div class="ss-label">最长连续打卡<br>Best Streak</div></div>
+    <div class="summary-stat"><div class="ss-val">${totalDone}</div><div class="ss-label">总完成项目<br>Total Done</div></div>
+    <div class="summary-stat"><div class="ss-val">${DAYS[bestDay].lunar}</div><div class="ss-label">最佳单日<br>Best Day</div></div>
+  `;
+
+  const habitsEl = document.getElementById('sumHabits');
+  habitsEl.innerHTML = '';
+  HABITS.forEach(h => {
+    let done = 0;
+    for(let i=0;i<7;i++) { if(ds(i)[`${h.id}_d`]) done++; }
+    const pct = Math.round(done/7*100);
+    const row = document.createElement('div');
+    row.className = 'summary-habit-row';
+    row.innerHTML = `
+      <div class="sh-icon">${h.icon}</div>
+      <div class="sh-info">
+        <div class="sh-name">${h.name}</div>
+        <div class="sh-bar-wrap"><div class="sh-bar" style="width:0%" data-w="${pct}%"></div></div>
+      </div>
+      <div class="sh-pct">${done}/7</div>`;
+    habitsEl.appendChild(row);
+  });
+
+  document.getElementById('summaryPage').style.display = 'block';
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.sh-bar').forEach(b => b.style.width = b.dataset.w);
+  }, 100);
+
+  bigBoom();
+}
+
+function closeSummary() {
+  document.getElementById('summaryPage').style.display = 'none';
+}
+
+// Patch renderDay to check completion
+const _origRenderDay = renderDay;
+renderNav();
+renderDay();
+
+// Override setDone to check completion after toggle
+const _origSetDone = setDone;
+</script>
+</body>
+</html>
